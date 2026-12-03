@@ -8,6 +8,7 @@ LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=db95b6e40dc7d26d8308b6b7375637b6"
 
 SRC_URI = "git://github.com/Belfagor2005/BackupSuite.git;protocol=https;branch=main"
+SRCREV = "${AUTOREV}"
 
 S = "${WORKDIR}/git"
 

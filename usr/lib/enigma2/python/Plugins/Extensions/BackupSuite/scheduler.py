@@ -64,7 +64,10 @@ cfg.cleanup = ConfigSelection(default="off", choices=[
     ("keep", _("Keep only the newest backups")),
     ("days", _("Delete backups older than")),
 ])
-cfg.cleanup_keep = ConfigSelection(default="3", choices=[str(i) for i in range(1, 11)])
+cfg.cleanup_keep = ConfigSelection(
+    default="3", choices=[
+        str(i) for i in range(
+            1, 11)])
 cfg.cleanup_days = ConfigSelection(default="30", choices=[
     ("7", _("1 week")), ("14", _("2 weeks")), ("30", _("1 month")),
     ("60", _("2 months")), ("90", _("3 months")), ("180", _("6 months")),
@@ -96,7 +99,14 @@ def next_run_time(now=None):
         day = today + timedelta(days=add)
         if not cfg.days[day.weekday()].value:
             continue
-        start = int(time.mktime(datetime(day.year, day.month, day.day, hour, minute).timetuple()))
+        start = int(
+            time.mktime(
+                datetime(
+                    day.year,
+                    day.month,
+                    day.day,
+                    hour,
+                    minute).timetuple()))
         if start > now + 30:
             return start
     return -1
@@ -106,7 +116,8 @@ def describe_time(epoch):
     if epoch <= 0:
         return _("never")
     t = time.localtime(epoch)
-    return "{0} {1}".format(WEEKDAYS[t.tm_wday], time.strftime("%d.%m.%Y %H:%M", t))
+    return "{0} {1}".format(
+        WEEKDAYS[t.tm_wday], time.strftime("%d.%m.%Y %H:%M", t))
 
 
 # --------------------------------------------------------------------------
@@ -124,7 +135,8 @@ def mount_info(path):
                 if len(parts) < 3:
                     continue
                 mnt = parts[1].replace("\\040", " ")
-                if (path == mnt or path.startswith(mnt.rstrip("/") + "/")) and len(mnt) >= len(best[1]):
+                if (path == mnt or path.startswith(mnt.rstrip(
+                        "/") + "/")) and len(mnt) >= len(best[1]):
                     best = (parts[0], mnt, parts[2])
     except (IOError, OSError):
         pass
@@ -140,10 +152,21 @@ def backup_target(path):
     if mountpoint == "/":
         return None                         # would write into the running image
     if fstype.lower() in p.NETWORK_FS:
-        media = path if basename(path.rstrip("/")) == "backup" else join(path, "backup")
-        return ("NET", media, join(p.SCRIPTS_DIR, p.DEVICE_PROFILES["NET"]["script"]))
+        media = path if basename(path.rstrip(
+            "/")) == "backup" else join(path, "backup")
+        return (
+            "NET",
+            media,
+            join(
+                p.SCRIPTS_DIR,
+                p.DEVICE_PROFILES["NET"]["script"]))
     dtype = p.get_device_type(device, "", mountpoint)
-    return (dtype, path, join(p.SCRIPTS_DIR, p.DEVICE_PROFILES[dtype]["script"]))
+    return (
+        dtype,
+        path,
+        join(
+            p.SCRIPTS_DIR,
+            p.DEVICE_PROFILES[dtype]["script"]))
 
 
 def free_mb(path):
@@ -167,7 +190,8 @@ def _dated_backups(root):
         return found
     for entry in entries:
         top = join(root, entry)
-        if not entry.startswith("fullbackup_") or not isdir(top) or islink(top):
+        if not entry.startswith(
+                "fullbackup_") or not isdir(top) or islink(top):
             continue
         try:
             subs = listdir(top)
@@ -268,7 +292,8 @@ def run_cleanup(destination, **kwargs):
         try:
             for entry in listdir(root):
                 top = join(root, entry)
-                if entry.startswith("fullbackup_") and isdir(top) and not islink(top) and not listdir(top):
+                if entry.startswith("fullbackup_") and isdir(
+                        top) and not islink(top) and not listdir(top):
                     from os import rmdir
                     rmdir(top)
         except OSError:
@@ -363,7 +388,9 @@ class BackupScheduler(object):
         start = next_run_time()
         if start > 0:
             self.timer.startLongTimer(max(1, start - int(time.time())))
-            print("[BackupSuite] next scheduled backup: {0}".format(describe_time(start)))
+            print(
+                "[BackupSuite] next scheduled backup: {0}".format(
+                    describe_time(start)))
         return start
 
     def goToStandby(self):
@@ -382,12 +409,16 @@ class BackupScheduler(object):
             return
         target = backup_target(cfg.destination.value)
         if target is None:
-            self.done(_("Skipped: backup destination not available ({0})").format(cfg.destination.value), False)
+            self.done(
+                _("Skipped: backup destination not available ({0})").format(
+                    cfg.destination.value), False)
             return
         if recording_soon(self.session) or _plugin().backup_running():
             if self.postponed < MAX_POSTPONES:
                 self.postponed += 1
-                print("[BackupSuite] scheduled backup postponed ({0})".format(self.postponed))
+                print(
+                    "[BackupSuite] scheduled backup postponed ({0})".format(
+                        self.postponed))
                 self.timer.startLongTimer(POSTPONE_MINUTES * 60)
                 return
             self.done(_("Skipped: recording or another backup running"), False)
@@ -398,7 +429,8 @@ class BackupScheduler(object):
     def finished(self, retval):
         self.backup = None
         if retval == 0:
-            removed = run_cleanup(cfg.destination.value) if cfg.cleanup.value != "off" else 0
+            removed = run_cleanup(
+                cfg.destination.value) if cfg.cleanup.value != "off" else 0
             text = _("Backup completed successfully!")
             if removed:
                 text += " " + _("{0} old backups removed.").format(removed)
@@ -432,9 +464,11 @@ class BackupScheduler(object):
                 return
             from Screens.MessageBox import MessageBox
             from Tools.Notifications import AddPopup
-            AddPopup("BackupSuite\n" + text,
-                     MessageBox.TYPE_INFO if success else MessageBox.TYPE_ERROR,
-                     timeout=20, id="BackupSuiteScheduled")
+            AddPopup(
+                "BackupSuite\n" + text,
+                MessageBox.TYPE_INFO if success else MessageBox.TYPE_ERROR,
+                timeout=20,
+                id="BackupSuiteScheduled")
         except Exception:
             pass
 
@@ -481,15 +515,20 @@ def filescan_open(list, session, **kwargs):
         return
     folder = dirname(path)
     mountpoint = mount_info(folder)[1]
-    target = backup_target(mountpoint) if mountpoint.startswith("/media/") else None
+    target = backup_target(mountpoint) if mountpoint.startswith(
+        "/media/") else None
     from Screens.MessageBox import MessageBox
     if target is None:
-        session.open(MessageBox, _("No valid backup destination: {0}").format(folder), MessageBox.TYPE_ERROR)
+        session.open(
+            MessageBox,
+            _("No valid backup destination: {0}").format(folder),
+            MessageBox.TYPE_ERROR)
         return
 
     def answer(result):
         if result:
-            _plugin().start_console_backup(session, target[0], target[1], target[2])
+            _plugin().start_console_backup(
+                session, target[0], target[1], target[2])
 
     session.openWithCallback(
         answer, MessageBox,
@@ -521,4 +560,3 @@ def last_status():
     if not when:
         return _("No scheduled backup made yet")
     return "{0}: {1}".format(describe_time(when), cfg.last_result.value)
-

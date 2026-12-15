@@ -1,7 +1,7 @@
 <h1 align="center">📦💾 BackupSuite for Enigma2</h1>
 
 ![Visitors](https://komarev.com/ghpvc/?username=Belfagor2005&label=Repository%20Views&color=blueviolet)
-![Version](https://img.shields.io/badge/version-3.0--r12-blue.svg)
+![Version](https://img.shields.io/badge/version-3.0--r13-blue.svg)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 [![Python](https://img.shields.io/badge/Python-2.7%2B%20%7C%203.x-orange.svg)](https://www.python.org)
 [![Build](https://github.com/Belfagor2005/BackupSuite/actions/workflows/pylint.yml/badge.svg)](https://github.com/Belfagor2005/BackupSuite/actions/workflows/pylint.yml)
@@ -173,6 +173,14 @@ flashed again with **ofgwrite** or from a USB stick. Supports about 270 receiver
 * Use IP address instead of hostname if DNS fails
 
 ---
+
+### **What's new in 3.0-r13**
+
+* Fixed: the plugin crashed on load (`cannot import name 'scheduler'`): the
+  3.0-r12 release was missing `scheduler.py`, `setup.py`, `message.py`,
+  `scripts/common.sh` and `scripts/multiboot.sh`
+* Settings, automatic backup and every manual backup work again
+* Code style (PEP8) cleanup
 
 ### **What's new in 3.0-r12**
 

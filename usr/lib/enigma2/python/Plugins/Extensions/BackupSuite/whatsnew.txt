@@ -1,6 +1,16 @@
 Changelog
 =========
 
+3.0-r13 (Lululla, 2026-12-15)
+- CRITICAL: the plugin crashed when Enigma2 loaded it
+  ("cannot import name 'scheduler'"). The 3.0-r12 release did not contain
+  scheduler.py, setup.py, message.py, scripts/common.sh and
+  scripts/multiboot.sh: they are now included.
+- Settings screen (MENU key) and automatic backup work again.
+- Manual backups to USB, SD card, HDD and network work again (the launcher
+  scripts could not load common.sh).
+- Code style (PEP8) cleanup.
+
 3.0-r12 (Lululla, 2026-11-21)
 - CRITICAL: lookuptable.txt restored to tab separated columns. On 39 models
   the empty FOLDER column made the backup delete the whole destination drive.

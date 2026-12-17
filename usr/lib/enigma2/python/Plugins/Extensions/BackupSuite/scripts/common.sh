@@ -185,7 +185,7 @@ launcher_main()
     echo "$LINE"
     echo -n "$PURPLE"
     echo "***      BACKUPSUITE FOR ENIGMA2 - FULL IMAGE BACKUP      ***"
-    echo "***                by Lululla - 3.0-r12                   ***"
+    echo "***                by Lululla - 3.0-r14                   ***"
     echo -n "$WHITE"
 
     # ---- Destination: always the one chosen in the plugin ------------------

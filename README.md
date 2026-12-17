@@ -1,14 +1,14 @@
 <h1 align="center">📦💾 BackupSuite for Enigma2</h1>
 
 ![Visitors](https://komarev.com/ghpvc/?username=Belfagor2005&label=Repository%20Views&color=blueviolet)
-![Version](https://img.shields.io/badge/version-3.0--r13-blue.svg)
+![Version](https://img.shields.io/badge/version-3.0--r14-blue.svg)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 [![Python](https://img.shields.io/badge/Python-2.7%2B%20%7C%203.x-orange.svg)](https://www.python.org)
-[![Build](https://github.com/Belfagor2005/BackupSuite/actions/workflows/pylint.yml/badge.svg)](https://github.com/Belfagor2005/BackupSuite/actions/workflows/pylint.yml)
+[![Build](https://github.com/OwnerPlugins/BackupSuite/actions/workflows/pylint.yml/badge.svg)](https://github.com/OwnerPlugins/BackupSuite/actions/workflows/pylint.yml)
 [![Donate](https://img.shields.io/badge/_-Donate-red.svg?logo=githubsponsors&labelColor=555555&style=for-the-badge)](https://ko-fi.com/lululla)
 
 <p align="center">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/plugin.png?raw=true" height="120">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/usr/lib/enigma2/python/Plugins/Extensions/BackupSuite/plugin.png?raw=true" height="120">
 </p>
 
 Full image backup (kernel + root filesystem) of the running Enigma2 image, ready to be
@@ -19,34 +19,34 @@ flashed again with **ofgwrite** or from a USB stick. Supports about 270 receiver
 
 ### **Main**
 <p align="center">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/00.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/00.png?raw=true" height="220">
 </p>
 
 ### **On USB**
 <p align="center">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/11.png?raw=true" height="220">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/22.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/11.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/22.png?raw=true" height="220">
 </p>
 
 ### **On Net**
 <p align="center">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/33.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/33.png?raw=true" height="220">
 </p>
 
 ### **On MMC**
 <p align="center">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/mmc1.png?raw=true" height="220">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/mmc2.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/mmc1.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/mmc2.png?raw=true" height="220">
 </p>
 
 ### **Info**
 <p align="center">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/info.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/info.png?raw=true" height="220">
 </p>
 
 ### **Help**
 <p align="center">
-  <img src="https://github.com/Belfagor2005/BackupSuite/blob/main/screen/help.png?raw=true" height="220">
+  <img src="https://github.com/OwnerPlugins/BackupSuite/blob/main/screen/help.png?raw=true" height="220">
 </p>
 
 ---
@@ -173,6 +173,13 @@ flashed again with **ofgwrite** or from a USB stick. Supports about 270 receiver
 * Use IP address instead of hostname if DNS fails
 
 ---
+
+### **What's new in 3.0-r14**
+
+* The package is now architecture independent (`all` feed): one ipk for every box
+* `ofgwrite` is recommended instead of required, so the package also installs
+  where `ofgwrite` is not in the feed; flashing without it shows a clear message
+* Project links point to the new home: [OwnerPlugins/BackupSuite](https://github.com/OwnerPlugins/BackupSuite)
 
 ### **What's new in 3.0-r13**
 

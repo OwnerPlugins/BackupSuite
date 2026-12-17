@@ -17,7 +17,7 @@ The plugin lets the user pick a backup destination (USB, SD card, HDD or a
 mounted network share), runs the matching launcher script in scripts/ and
 can flash a previously made backup with ofgwrite.
 """
-from os import listdir, statvfs, makedirs, getenv, access, W_OK
+from os import listdir, statvfs, makedirs, getenv, access, W_OK, X_OK
 from os.path import basename, ismount, exists, isdir, isfile, join, realpath
 
 try:
@@ -1137,6 +1137,15 @@ class FlashImageConfig(Screen):
             "kernel2": (_("Second partition (only kernel)"), ["-kmtd3"], True),
         }
         if ret not in options:
+            return
+        if not (isfile(OFGWRITE_BIN) and access(OFGWRITE_BIN, X_OK)):
+            # ofgwrite is only recommended by the package (it is not in
+            # every feed, e.g. Dreambox): say so instead of a shell error
+            self.session.open(
+                MessageBox,
+                _("ofgwrite is not installed: flashing is not possible.\n"
+                  "Install it with: opkg install ofgwrite"),
+                MessageBox.TYPE_ERROR)
             return
         label, args, writes = options[ret]
         flash_dir = self.get_flash_dir()

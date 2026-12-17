@@ -1,8 +1,8 @@
 Architecture: all
-Depends: bzip2, mtd-utils, mtd-utils-ubifs, ofgwrite
-Recommends: zip
+Depends: bzip2, mtd-utils, mtd-utils-ubifs, tar
+Recommends: zip, ofgwrite
 Description: Enigma2 Plugin: extensions-backupsuite
-Homepage: 
+Homepage: https://github.com/OwnerPlugins/BackupSuite
 License: GPLv3
 Maintainer: OE-Core Developers <openembedded-core@lists.openembedded.org> - Lululla
 OE: enigma2-plugin-extensions-backupsuite
@@ -10,4 +10,4 @@ Package: enigma2-plugin-extensions-backupsuite
 Priority: optional
 Section: base
 Source: enigma2-plugin-extensions-backupsuite.bb
-Version: 3.0-r13
+Version: 3.0-r14

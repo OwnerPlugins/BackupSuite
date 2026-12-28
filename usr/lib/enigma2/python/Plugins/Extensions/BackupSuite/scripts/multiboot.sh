@@ -75,6 +75,43 @@ mb_dump_running_kernel()
     return 0
 }
 
+# Kernel device of the running slot from the STARTUP file of the boot
+# partition ($1), for boxes that do not pass kernel= on the command line.
+# STARTUP is the slot of the NEXT boot: it is used only if its root and
+# rootsubdir are the ones that are running now.
+mb_startup_kernel()
+{
+    st="" ; mnt=""
+    for f in "$MB_ROOTDIR/boot/STARTUP" "$MB_ROOTDIR/boot/start/STARTUP" ; do
+        [ -s "$f" ] && { st="$(cat "$f")" ; break ; }
+    done
+    if [ -z "$st" ] && [ -b "$1" ] ; then
+        mnt="/tmp/.backupsuite_boot_$$"
+        mkdir -p "$mnt"
+        if mount -o ro "$1" "$mnt" 2>/dev/null ; then
+            st="$(cat "$mnt/STARTUP" 2>/dev/null)"
+            umount "$mnt"
+        fi
+        rmdir "$mnt" 2>/dev/null
+    fi
+    s_kernel="" ; s_root="" ; s_sub=""
+    for token in $(echo "$st" | tr -d "'\"\r") ; do
+        case "$token" in
+            kernel=*)     s_kernel="${token#*=}" ;;
+            root=*)       s_root="${token#*=}" ;;
+            rootsubdir=*) s_sub="${token#*=}" ;;
+        esac
+    done
+    case "$s_kernel" in
+        /dev/*) ;;
+        *) return 1 ;;
+    esac
+    [ "$s_root" = "$(mb_param root)" ] || return 1
+    [ "$s_sub" = "$(mb_param rootsubdir)" ] || return 1
+    [ -e "$MB_ROOTDIR$s_kernel" ] || return 1
+    echo "$s_kernel"
+}
+
 # Image started by a "folder" multiboot (NeoBoot, OpenMultiboot, Barry Allen
 # and similar): prints a short description, nothing for the flash image.
 mb_folder_multiboot()

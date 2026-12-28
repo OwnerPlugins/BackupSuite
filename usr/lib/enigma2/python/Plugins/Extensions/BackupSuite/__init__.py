@@ -4,6 +4,7 @@
 # Modified by Lululla - 2026-11-21: version 3.0-r12, translation fallback
 # Modified by Lululla - 2026-12-15: version 3.0-r13, missing modules added
 # Modified by Lululla - 2026-12-17: version 3.0-r14, architecture independent package
+# Modified by Lululla - 2026-12-28: version 3.0-r15, Vu+ Duo 4K Lite
 #
 
 from __future__ import print_function
@@ -14,7 +15,7 @@ import os
 
 PluginLanguageDomain = "BackupSuite"
 PluginLanguagePath = "Extensions/BackupSuite/locale"
-__version__ = "3.0-r14"
+__version__ = "3.0-r15"
 LOGFILE = "/tmp/BackupSuite.log"
 VERSIONFILE = "imageversion"
 ENIGMA2VERSIONFILE = "/tmp/enigma2version"

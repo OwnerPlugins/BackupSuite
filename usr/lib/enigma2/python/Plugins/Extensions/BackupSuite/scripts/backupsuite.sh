@@ -325,7 +325,11 @@ else
         SEARCH=$( cat /etc/openvision/model )
     else
         log "Not Open Vision, OpenPLi or SatDreamGr maybe?"
-        if [ -f /proc/stb/info/hwmodel ] ; then
+        VUMODEL="$( cat /proc/stb/info/vumodel 2>/dev/null | tr "A-Z" "a-z" | tr -d '[:space:]' )"
+        if [ "$VUMODEL" = "duo4klite" ] ; then
+            # this box also has a boxtype, but it only says "vuplus"
+            SEARCH="$VUMODEL"
+        elif [ -f /proc/stb/info/hwmodel ] ; then
             SEARCH=$( cat /proc/stb/info/hwmodel | tr "A-Z" "a-z" | tr -d '[:space:]' )
         elif [ -f /proc/stb/info/gbmodel ] ; then
             SEARCH=$( cat /proc/stb/info/gbmodel | tr "A-Z" "a-z" | tr -d '[:space:]' )
@@ -349,10 +353,12 @@ fi
 # Exact match on the MODEL column (column 2) of the tab separated table
 ROW="$(awk -F'\t' -v m="$SEARCH" 'NR > 1 && $2 == m { print; exit }' "$LOOKUP")"
 if [ -z "$ROW" ] ; then
+    log "Model '$SEARCH' is not in $LOOKUP"
     echo -n "$RED"
     $SHOW "message01" 2>&1 | tee -a $LOGFILE # No supported receiver found!
     big_fail
 else
+    log "Model = $SEARCH"
     col() { printf '%s\n' "$ROW" | cut -f "$1" ; }
     MODEL="$(col 2)"
     SHOWNAME="$(col 3)"
@@ -546,6 +552,18 @@ else
         elif [ "$SEARCH" = "duo4k" -o "$SEARCH" = "vuduo4k" -o "$SEARCH" = "duo4kse" -o "$SEARCH" = "vuduo4kse" ] ; then
             dd if=/dev/mmcblk0p6 of=$WORKDIR/$KERNELNAME
             log "Kernel resides on /dev/mmcblk0p6"
+        elif [ "$SEARCH" = "duo4klite" ] ; then
+            # STARTUP multiboot: kernel of the running slot, slot 1 = mmcblk0p4
+            KDEV="$(mb_startup_kernel /dev/mmcblk0p1)"
+            if [ -z "$KDEV" ] ; then
+                KDEV="/dev/mmcblk0p4"
+                case "$(mb_param rootsubdir)" in
+                    ""|linuxrootfs1) ;;
+                    *) echo "Warning: kernel of the running slot not found, using slot 1" 2>&1 | tee -a $LOGFILE ;;
+                esac
+            fi
+            dd if=$KDEV of=$WORKDIR/$KERNELNAME
+            log "Kernel resides on $KDEV"
         elif [ "$SEARCH" = "sf8008" -o "$SEARCH" = "sf8008m" -o "$SEARCH" = "ustym4kpro" -o "$SEARCH" = "ustym4ks2ottx" -o "$SEARCH" = "gbtrio4k" -o "$SEARCH" = "gbip4k" -o "$SEARCH" = "viper4k" -o "$SEARCH" = "beyonwizv2" ] ; then
             dd if=/dev/mmcblk0p12 of=$WORKDIR/$KERNELNAME
             log "Kernel resides on /dev/mmcblk0p12"
@@ -658,6 +676,9 @@ elif [ "$ACTION" = "reboot" ] ; then
 elif [ "$ACTION" = "force" ] ; then
     echo "rename this file to 'force.update' to be able to flash this backup" > "$MAINDEST/noforce.update"
     echo "Rename the file in the folder /vuplus/$SEARCH/noforce.update to /vuplus/$SEARCH/force.update to flash this image"
+elif [ "$ACTION" = "startup" ] ; then
+    # the official image has an empty STARTUP_1 file: slot to flash from USB
+    echo "rename this file to 'STARTUP_1' to flash this backup from USB into slot 1" > "$MAINDEST/noSTARTUP_1"
 fi
 if [ "$SEARCH" = "zero4k" -o "$SEARCH" = "uno4k" -o "$SEARCH" = "uno4kse" -o "$SEARCH" = "ultimo4k" -o "$SEARCH" = "solo4k" -o "$SEARCH" = "duo4k" -o "$SEARCH" = "duo4kse" ] ; then
     echo "rename this file to 'mkpart.update' for forces create partition and kernel update." > "$MAINDEST/nomkpart.update"

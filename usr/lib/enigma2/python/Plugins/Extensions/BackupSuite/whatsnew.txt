@@ -1,6 +1,12 @@
 Changelog
 =========
 
+3.0-r15 (Lululla, 2026-12-28)
+- Added the Vu+ Duo 4K Lite (duo4klite). Its boxtype only says "vuplus", so
+  the model is taken from vumodel. The kernel is the one of the running slot
+  (slot 1 = mmcblk0p4), not mmcblk0p6 like the Duo 4K and Duo 4K SE.
+- The log now contains the detected model, also when it is not supported.
+
 3.0-r14 (Lululla, 2026-12-17)
 - Package is architecture independent (all feed): it contains only Python,
   shell scripts, icons and translations. The recipe no longer changes its

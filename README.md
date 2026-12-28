@@ -1,7 +1,7 @@
 <h1 align="center">📦💾 BackupSuite for Enigma2</h1>
 
 ![Visitors](https://komarev.com/ghpvc/?username=Belfagor2005&label=Repository%20Views&color=blueviolet)
-![Version](https://img.shields.io/badge/version-3.0--r14-blue.svg)
+![Version](https://img.shields.io/badge/version-3.0--r15-blue.svg)
 [![Enigma2](https://img.shields.io/badge/Enigma2-Plugin-ff6600.svg)](https://www.enigma2.net)
 [![Python](https://img.shields.io/badge/Python-2.7%2B%20%7C%203.x-orange.svg)](https://www.python.org)
 [![Build](https://github.com/OwnerPlugins/BackupSuite/actions/workflows/pylint.yml/badge.svg)](https://github.com/OwnerPlugins/BackupSuite/actions/workflows/pylint.yml)
@@ -173,6 +173,11 @@ flashed again with **ofgwrite** or from a USB stick. Supports about 270 receiver
 * Use IP address instead of hostname if DNS fails
 
 ---
+
+### **What's new in 3.0-r15**
+
+* Added the Vu+ Duo 4K Lite (`duo4klite`): detection, kernel of the running
+  slot, file names of the official image
 
 ### **What's new in 3.0-r14**
 
